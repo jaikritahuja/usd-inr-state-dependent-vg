@@ -93,6 +93,12 @@ Standard VG, which makes the two models nested. `beta` is bounded to
 The evaluation covers **13,544 option prices on 243 out-of-sample dates**,
 from September 2022 to March 2024.
 
+![Daily liquidity-weighted RMSE of Standard VG and SDC-VG-RV20 over the 243 test dates](docs/figures/rmse_by_date.png)
+
+*Daily liquidity-weighted RMSE for each model. Shaded bands are periods with
+no eligible test dates. Produced by `scripts/plot_rmse_by_date.py` from the
+SDC-VG-RV20 run's daily metrics.*
+
 | Comparison | SDC-VG-RV20 vs Standard VG |
 |---|---|
 | Mean daily liquidity-weighted RMSE, all dates | **17.1% lower** |
