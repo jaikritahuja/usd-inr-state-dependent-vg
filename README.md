@@ -1,5 +1,7 @@
 # State-dependent Variance Gamma clock for USD/INR options
 
+[![Tests](https://github.com/jaikritahuja/usd-inr-state-dependent-vg/actions/workflows/tests.yml/badge.svg)](https://github.com/jaikritahuja/usd-inr-state-dependent-vg/actions/workflows/tests.yml)
+
 Research carried out June to August 2026 at IIT Kharagpur; code released December 2026.
 
 Research code for one question: **does lagged realised volatility improve the
@@ -62,6 +64,29 @@ Standard VG, which makes the two models nested. `beta` is bounded to
 - **Evaluation:** each model prices every contract in the test-date universe;
   the daily metric is the liquidity-weighted RMSE of `model_price -
   market_price`.
+
+## Key design decisions
+
+- **Clock normalisation and nesting.** The clock speed `a_d` is divided by
+  its mean over the 60 training dates, so it averages exactly one in every
+  window. `beta` therefore moves process time between calm and volatile
+  dates without changing the total VG horizon. At `beta = 0` every `a_d` equals one
+  and the model is Standard VG. The SDC price is computed as
+  `P_anchor(a=1) + [P_high(a) - P_high(a=1)]`, so at `a = 1` it reproduces
+  the Standard VG price exactly, not just to within numerical error.
+- **Standard VG candidate kept in every fit.** Each SDC calibration uses the
+  same 600 contracts and weights as the Standard VG fit for that date. The
+  saved Standard VG estimate, with `beta = 0`, is always included as a
+  candidate, and the run stops if it does not reproduce the recorded
+  Standard VG objective. The selected SDC estimate must be no worse than
+  this candidate in-sample, so any out-of-sample difference comes from the
+  state-dependent clock and not from a weaker optimisation.
+- **Pricer validation before calibration.** Before any calibration, the
+  runners price a fixed grid of calls and puts with the COS method and with
+  an independent adaptive Carr-Madan integral. They also check convergence
+  in the COS settings `N` and `L`, convergence to Garman-Kohlhagen as
+  `nu -> 0`, put-call parity and no-arbitrage bounds. A run stops if any
+  check fails, and the smallest COS setting that passes is used.
 
 ## Results
 
