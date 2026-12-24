@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "options-study"
 version = "0.1.0"
 description = "State-dependent Variance Gamma clock for USD/INR option pricing."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "Jaikrit Ahuja" }]
 requires-python = ">=3.11"
 dependencies = [
