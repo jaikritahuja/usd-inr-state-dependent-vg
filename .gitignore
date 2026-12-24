@@ -1,0 +1,57 @@
+# Environments
+.venv/
+venv/
+finance-env/
+.env
+.env.*
+!.env.example
+
+# Data and results: never committed
+data/*
+!data/README.md
+results/
+reports/
+paper/
+*.csv
+*.zip
+*.dat
+*.mat
+*.pkl
+*.parquet
+*.feather
+*.h5
+*.npy
+*.npz
+*.xlsx
+*.xls
+*.pt
+*.pth
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+coverage.xml
+htmlcov/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Editors, OS and agent tooling
+.DS_Store
+.idea/
+.vscode/
+.claude/
+.cursor/
+AGENTS.md
+CLAUDE.md
+
+# Misc
+*.log
+*.bak

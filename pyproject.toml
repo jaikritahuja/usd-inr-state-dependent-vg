@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "options-study"
+version = "0.1.0"
+description = "State-dependent Variance Gamma clock for USD/INR option pricing."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Jaikrit Ahuja" }]
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "requests>=2.31",
+    "scipy>=1.12",
+]
+
+[project.optional-dependencies]
+download = [
+    "nse",
+]
+notebooks = [
+    "ipykernel",
+    "jupyterlab",
+    "openpyxl",
+    "plotly>=5",
+]
+dev = [
+    "mypy",
+    "nbstripout",
+    "pre-commit",
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src", "tests"]
+mypy_path = "src"
+warn_unused_configs = true
+strict = true
