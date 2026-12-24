@@ -54,23 +54,31 @@ Standard VG, which makes the two models nested. `beta` is bounded to
 - **Pricing:** Fourier-cosine (COS) expansion (`N = 8192`, `L = 10`), with a
   higher-order state-clock increment for SDC-VG. Both pricers are validated
   against an adaptive Carr-Madan integral, put-call parity and no-arbitrage
-  bounds before calibration.
+  bounds before calibration. Across 729 checks, the COS pricer agreed with
+  the adaptive Carr-Madan integral to within a maximum absolute difference of
+  1.53 × 10⁻⁶ rupees per dollar.
 - **Evaluation:** each model prices every contract in the test-date universe;
   the daily metric is the liquidity-weighted RMSE of `model_price -
   market_price`.
 
 ## Results
 
-Over **243 out-of-sample test dates**:
+The evaluation covers **13,544 option prices on 243 out-of-sample dates**,
+from September 2022 to March 2024.
 
 | Comparison | SDC-VG-RV20 vs Standard VG |
 |---|---|
 | Mean daily liquidity-weighted RMSE, all dates | **17.1% lower** |
+| Dates with lower error for SDC-VG-RV20 | 136 of 243 |
 | High-volatility group of test dates | 6.2% higher (worse) |
+| Final quarter of the sample | Advantage reversed (lower error on 26.2% of dates) |
 
-These are aggregate descriptive results. No formal test of superiority is
-reported here, and the model is not claimed to dominate Standard VG: the
-improvement is not uniform, and it reverses in the high-volatility group.
+Block-bootstrap intervals for the mean loss difference were positive.
+However, they condition on the fitted losses and do not repeat the rolling
+estimation under the null hypothesis, so they are not a formal test of
+superiority. The results are descriptive: the improvement is not uniform, and
+it reverses in the high-volatility group and in the final quarter of the
+sample.
 
 ## Repository layout
 
@@ -138,8 +146,11 @@ Run the tests with:
 pytest
 ```
 
-Some tests read the processed data and saved results, so they need the
-outputs of the steps above.
+Twelve tests read the processed data or saved results produced by the steps
+above. `tests/conftest.py` marks them `requires_data` and skips them
+automatically when those files are missing, so a fresh clone runs the
+remaining tests without any data. Run only the data-dependent tests with
+`pytest -m requires_data`.
 
 ### Reproducibility notes
 
