@@ -1,5 +1,7 @@
 # State-dependent Variance Gamma clock for USD/INR options
 
+Research carried out June to August 2026 at IIT Kharagpur; code released December 2026.
+
 Research code for one question: **does lagged realised volatility improve the
 business-time clock of the Variance Gamma (VG) model when pricing NSE USD/INR
 options out of sample?**
